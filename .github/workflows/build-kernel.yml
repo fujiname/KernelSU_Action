@@ -185,6 +185,12 @@ jobs:
           key: kernel-${{ env.DEVICE }}-${{ env.KSU_VARIANT }}-${{ env.KERNEL_VERSION }}
           max-size: 2G
 
+      - name: Debug libxml2
+        run: |
+          cat /etc/os-release | head -3
+          ls /usr/lib/x86_64-linux-gnu | grep libxml2 || echo "no libxml2"
+          ldd kernel_workspace/clang/bin/ld.lld | grep -i "not found"
+      
       - name: Build kernel
         run: bash scripts/build.sh all
 
