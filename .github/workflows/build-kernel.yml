@@ -178,6 +178,11 @@ jobs:
       - name: Apply kernel patches
         run: bash scripts/patches.sh all
 
+      - name: Integrate NoMount
+        run: |
+          cd "$KERNEL_DIR"
+          curl -fsSL https://raw.githubusercontent.com/maxsteeel/nomount/refs/heads/dev/kernel/setup.sh | bash -
+
       - name: Set up ccache
         if: env.ENABLE_CCACHE == 'true'
         uses: hendrikmuhs/ccache-action@v1.2
